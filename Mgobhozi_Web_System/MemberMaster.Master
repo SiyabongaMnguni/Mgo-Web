@@ -1,0 +1,100 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MemberMaster.master.cs" Inherits="Mgobhozi_Web_System.MemberMaster" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Member Area — Mgobhozi Funeral Services</title>
+    <link rel="stylesheet" type="text/css" href="~/Content/mgobhozi.css" />
+    <link rel="stylesheet" type="text/css" href="~/Content/MemberOperations.css" />
+    <link rel="stylesheet" type="text/css" href="~/Content/theme.css" />
+    <style>
+    @media print {
+        .member-topbar, .back-bar { display: none !important; }
+    }
+</style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="member-topbar">
+            <a href="<%= HomeUrl %>" class="brand">
+                <img src="~/images/logo.png" runat="server" class="brand-mark" alt="Mgobhozi Funeral Services" />
+            </a>
+            <asp:LinkButton runat="server" ID="LogoutButton" OnClick="Logout_Click" CssClass="btn-pill btn-pill-outline">Log Out</asp:LinkButton>
+        </header>
+
+        <div class="back-bar" id="backBar">
+            <a href="<%= HomeUrl %>" class="back-link" id="backLink" onclick="return goBack();">&larr; Back</a>
+        </div>
+
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </form>
+
+   <script type="text/javascript">
+       (function () {
+           var KEY = 'mgoNavStack';
+           // Query values that mean "same page, just showing a result or edit mode"
+           var STRIP = ['paid', 'result', 'submitted', 'edit'];
+
+           var backLink = document.getElementById('backLink');
+           var home = backLink.getAttribute('href');
+
+           // /MemberOperations/Dependent.aspx?edit=5  ->  /MemberOperations/Dependent
+           function normalize(url) {
+               var a = document.createElement('a');
+               a.href = url;
+               var path = a.pathname.replace(/^\/?/, '/').replace(/\.aspx$/i, '');
+               var params = a.search.replace(/^\?/, '').split('&').filter(function (p) {
+                   return p && STRIP.indexOf(p.split('=')[0].toLowerCase()) === -1;
+               });
+               return path + (params.length ? '?' + params.join('&') : '');
+           }
+
+           function read() {
+               try { return JSON.parse(sessionStorage.getItem(KEY)) || []; }
+               catch (e) { return []; }
+           }
+           function write(s) {
+               try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { }
+           }
+           function indexOf(stack, url) {
+               for (var i = 0; i < stack.length; i++)
+                   if (stack[i].toLowerCase() === url.toLowerCase()) return i;
+               return -1;
+           }
+
+           var current = normalize(location.href);
+           var homeUrl = normalize(home);
+           var onDashboard = /\/(memberdashboard|managerboard)$/i.test(current.split('?')[0]);
+
+           var stack = read();
+
+           if (onDashboard) {
+               stack = [current];                    
+               document.getElementById('backBar').style.display = 'none';
+           } else {
+               if (stack.length === 0) stack = [homeUrl];   
+               var i = indexOf(stack, current);
+               if (i >= 0) stack = stack.slice(0, i + 1);   
+               else stack.push(current);                   
+           }
+           write(stack);
+
+           window.goBack = function () {
+               var s = read();
+               s.pop();                                  
+               var target = s.length ? s[s.length - 1] : null;
+               write(s);
+
+               if (!target || target.toLowerCase() === homeUrl.toLowerCase())
+                   return true;                           
+
+               location.href = target;                      
+               return false;
+           };
+
+           window.clearNavTrail = function () {
+               try { sessionStorage.removeItem(KEY); } catch (e) { }
+           };
+       })();
+   </script>
+</body>
+</html>

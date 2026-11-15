@@ -1,0 +1,1166 @@
+﻿/* ===== Mgobhozi Funeral Services — Brand Stylesheet ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --ink-navy: #0A1F3D;
+    --deep-blue: #14406E;
+    --steel-blue: #4A7FB5;
+    --charcoal: #1B1E24;
+    --mist: #F4F7FA;
+    --white: #FFFFFF;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--charcoal);
+    margin: 0;
+    background: var(--white);
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    color: var(--ink-navy);
+    margin: 0 0 0.4em;
+}
+
+.eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--steel-blue);
+}
+
+/* ===== Top Navbar ===== */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 6vw;
+    background: var(--white);
+    border-bottom: 1px solid #E4EAF1;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+}
+
+.brand-mark {
+    width: auto;
+    height: 60px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--ink-navy);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+    .nav-links a {
+        color: var(--charcoal);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+        .nav-links a:hover {
+            color: var(--deep-blue);
+        }
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-pill {
+    border-radius: 999px;
+    padding: 0.75rem 1.6rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.btn-pill-solid {
+    background: var(--ink-navy);
+    color: var(--white);
+}
+
+    .btn-pill-solid:hover {
+        background: var(--deep-blue);
+    }
+
+.btn-pill-outline {
+    background: transparent;
+    color: var(--ink-navy);
+    border: 1.5px solid var(--ink-navy);
+}
+
+    .btn-pill-outline:hover {
+        background: var(--mist);
+    }
+
+.nav-login {
+    color: var(--deep-blue);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* ===== Split Hero ===== */
+.split-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 5rem 6vw;
+    background: var(--mist);
+}
+
+.split-hero-text h1 {
+    font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+    line-height: 1.1;
+    margin: 0.6rem 0 1.2rem;
+}
+
+    .split-hero-text h1 .accent {
+        color: var(--steel-blue);
+    }
+
+.split-hero-text p {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #4A5568;
+    max-width: 480px;
+    margin-bottom: 1.75rem;
+}
+
+.split-hero-photo {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .split-hero-photo::before {
+        content: "";
+        position: absolute;
+        width: 80%;
+        padding-bottom: 80%;
+        background: var(--steel-blue);
+        border-radius: 40%;
+        z-index: 0;
+        opacity: 0.85;
+    }
+
+    .split-hero-photo img {
+        position: relative;
+        z-index: 1;
+        width: 78%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 6px solid var(--white);
+    }
+
+/* ===== Service cards ===== */
+.services {
+    background: var(--mist);
+    padding: 4.5rem 6vw 5rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.75rem;
+    margin-top: 2.5rem;
+}
+
+.service-card {
+    background: var(--white);
+    border-top: 3px solid var(--steel-blue);
+    padding: 2rem 1.75rem;
+    box-shadow: 0 2px 12px rgba(10,31,61,0.06);
+}
+
+    .service-card h3 {
+        font-size: 1.4rem;
+    }
+
+    .service-card p {
+        color: #4A5568;
+        line-height: 1.6;
+        font-size: 0.96rem;
+    }
+
+    .service-card a {
+        color: var(--deep-blue);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+    }
+
+        .service-card a:hover {
+            text-decoration: underline;
+        }
+
+/* ===== Stats band ===== */
+.stats-band {
+    background: var(--ink-navy);
+    color: var(--white);
+    padding: 3rem 6vw;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2rem;
+    text-align: center;
+}
+
+.stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #A9C6E8;
+}
+
+/* ===== Body content wrapper ===== */
+.body-content {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+    background: var(--ink-navy);
+    color: #A9C6E8;
+    padding: 1.75rem 6vw;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.85rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+    .footer-links a {
+        color: #A9C6E8;
+        text-decoration: none;
+    }
+
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+/* ===== Photo placeholders ===== */
+.photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--mist);
+    border: 2px dashed #9FB4CC;
+    color: var(--deep-blue);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 1rem;
+}
+
+    .photo-placeholder .icon {
+        font-size: 1.8rem;
+        opacity: 0.6;
+    }
+
+.split-hero-photo .photo-placeholder {
+    position: relative;
+    z-index: 1;
+    width: 78%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 6px solid var(--white);
+}
+
+.rect-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    display: block; /* ADD */
+    object-fit: cover; /* ADD — this crops the image to fill the box neatly */
+    object-position: center; /* ADD */
+}
+.rect-placeholder-large {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(20,62,122,0.24);
+    margin: 0 auto;
+}
+@media (max-width: 860px) {
+    .nav-links {
+        display: none;
+    }
+
+    .split-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 3.5rem 6vw;
+    }
+
+    .split-hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .split-hero-photo {
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .services, .stats-band {
+        padding-left: 5vw;
+        padding-right: 5vw;
+    }
+}
+
+.service-card {
+    background: var(--white);
+    border-top: 3px solid var(--steel-blue);
+    padding: 2rem 1.75rem;
+    box-shadow: 0 2px 12px rgba(10,31,61,0.06);
+    overflow: hidden; /* ADD THIS LINE */
+}
+
+
+/* ===== Expanded Footer ===== */
+.footer-main {
+    background: var(--mist);
+    padding: 3.5rem 6vw 3rem;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+}
+
+.footer-brand-col p {
+    color: #4A5568;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 1rem 0;
+    max-width: 260px;
+}
+
+.footer-brand-col .footer-phone {
+    font-weight: 700;
+    color: var(--ink-navy);
+}
+
+.footer-col h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink-navy);
+    margin-bottom: 1rem;
+}
+
+.footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.footer-col a {
+    color: #4A5568;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+    .footer-col a:hover {
+        color: var(--deep-blue);
+    }
+
+    .footer-col a.footer-more {
+        color: var(--steel-blue);
+        font-weight: 600;
+    }
+
+.footer-bottom {
+    background: var(--ink-navy);
+    color: #A9C6E8;
+    padding: 1.5rem 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.82rem;
+}
+
+.footer-bottom-left {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 0.6rem;
+}
+
+    .social-icons a {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(169,198,232,0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        text-decoration: none;
+        font-size: 0.85rem;
+    }
+
+        .social-icons a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+.footer-legal {
+    text-align: right;
+    line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-legal {
+        text-align: center;
+    }
+}
+
+@media (max-width: 560px) {
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+.rect-placeholder {
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px; /* CHANGED from 50% — small rounded square, not a circle */
+    margin: 0.5rem auto 1.25rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 2px 10px rgba(10,31,61,0.15);
+}
+
+.service-card:hover .rect-placeholder {
+    transform: scale(3);
+    box-shadow: 0 6px 18px rgba(10,31,61,0.28);
+}
+
+.service-card:hover .card-icon {
+    transform: scale(1.22);
+    background: var(--steel-blue);
+}
+
+/* ===== Carousel ===== */
+.carousel-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.carousel-viewport {
+    flex: 1;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 1.75rem;
+    transition: transform 0.45s ease;
+}
+
+    .carousel-track .service-card {
+        flex: 0 0 calc((100% - 2 * 1.75rem) / 3);
+        box-sizing: border-box;
+    }
+
+.carousel-arrow {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink-navy);
+    color: var(--white);
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(10,31,61,0.25);
+}
+
+    .carousel-arrow:hover {
+        background: var(--deep-blue);
+    }
+
+    .carousel-arrow:disabled {
+        opacity: 0.3;
+        cursor: default;
+    }
+
+@media (max-width: 860px) {
+    .carousel-track .service-card {
+        flex: 0 0 88%;
+    }
+}
+
+
+/* ===========================
+   Login Page Styles
+   =========================== */
+
+
+/* ===== Login card — bigger + fully aligned ===== */
+.login-title,
+.login-card,
+.login-social {
+    max-width: 520px;
+}
+
+.login-card {
+    padding: 3rem 2.75rem;
+}
+
+.login-page .login-label {
+    font-size: 0.92rem;
+}
+
+.login-page .login-input.form-control {
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+}
+
+.login-page .login-btn.btn {
+    padding: 0.95rem 1rem;
+    font-size: 1.02rem;
+}
+
+/* Kill Bootstrap's offset/col classes so nothing indents inside the card */
+.login-page .offset-md-2,
+.login-page .col-md-10,
+.login-page .col-offset-md-2 {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+
+.login-page .login-remember-row {
+    margin-bottom: 1.5rem;
+}
+.login-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4rem 1rem 5rem;
+    background: linear-gradient(180deg, var(--ink-navy) 0%, var(--ink-navy) 140px, var(--mist) 140px, var(--mist) 100%);
+}
+
+.login-title {
+    background: transparent;
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    align-self: center;
+    width: 100%;
+    max-width: 420px;
+    text-align: left;
+    padding: 0;
+    box-shadow: none;
+}
+
+.login-subtitle {
+    color: var(--ink-navy);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--white);
+    border-radius: 14px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 10px 30px rgba(10, 31, 61, 0.18);
+    border-top: 3px solid var(--steel-blue);
+}
+
+.login-social {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 1.5rem;
+}
+
+    .login-social section#socialLoginForm {
+        background: var(--white);
+        border-radius: 14px;
+        padding: 1.5rem 2rem;
+        box-shadow: 0 2px 12px rgba(10, 31, 61, 0.06);
+        font-size: 0.85rem;
+        color: #666;
+    }
+
+/* Force label-above-input layout, overriding Bootstrap's row/col-md-2 float behaviour */
+.login-page .row.login-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.1rem;
+}
+
+.login-page .login-field .col-md-10 {
+    width: 100%;
+    padding: 0;
+}
+
+.login-page .login-label {
+    display: block;
+    width: 100% !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-navy);
+    margin-bottom: 0.35rem;
+    text-align: left;
+    padding: 0;
+}
+
+.login-page .login-input.form-control {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #d3d8e0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .login-page .login-input.form-control:focus {
+        outline: none;
+        border-color: var(--steel-blue);
+        box-shadow: 0 0 0 3px rgba(74, 127, 181, 0.18);
+    }
+
+.login-page .login-validation {
+    display: block;
+    color: #b3261e;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.login-page .login-remember-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.login-page .login-btn.btn {
+    width: 100%;
+    background: var(--ink-navy) !important;
+    color: var(--white) !important;
+    border: none !important;
+    border-radius: 999px;
+    padding: 0.8rem 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+    .login-page .login-btn.btn:hover {
+        background: var(--deep-blue) !important;
+        transform: translateY(-1px);
+    }
+
+.login-page .login-link {
+    color: var(--deep-blue);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 0.5rem;
+}
+
+    .login-page .login-link:hover {
+        text-decoration: underline;
+    }
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+    .password-wrapper .login-input {
+        padding-right: 2.5rem;
+    }
+
+.password-toggle-btn {
+    position: absolute;
+    right: 0.75rem;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    color: #666;
+}
+
+    .password-toggle-btn:hover {
+        color: var(--ink-navy);
+    }
+
+.social-icon-img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+
+}
+
+
+
+/* Square variant of split-hero-photo — used on Contact page only */
+.split-hero-photo.square-photo::before {
+    border-radius: 14px;
+}
+
+.split-hero-photo.square-photo .photo-placeholder,
+.split-hero-photo.square-photo img {
+    border-radius: 14px;
+}
+
+
+
+/* Login updates*/
+
+/* ===== Login page polish ===== */
+.login-page hr {
+    border: none;
+    border-top: 1px solid #E4EAF1;
+    margin: 1rem 0 1.5rem;
+}
+
+.login-page .login-checkbox {
+    accent-color: var(--ink-navy);
+    width: 16px;
+    height: 16px;
+}
+
+.login-page .login-remember-label {
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    font-weight: 500;
+}
+
+.login-page .login-error-banner {
+    background: #FDECEC;
+    border-left: 3px solid #B3261E;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    margin-bottom: 1.25rem;
+}
+
+.login-subtitle {
+    text-align: center;
+}
+
+/* Center the remember-me row instead of left-aligning it */
+.login-page .login-remember-row {
+    justify-content: center;
+}
+
+/* Center "Register as a new user" / "Forgot your password?" links below the card */
+.login-page > p {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    margin: 0.5rem 0 0;
+}
+
+.login-page .login-link {
+    display: block;
+    text-align: center;
+}
+
+/* Center the error banner text and keep it full width inside the card */
+.login-page .login-error-banner {
+    text-align: center;
+}
+
+/* Ensure OTP field + verify button also inherit the same full-width, centered treatment */
+.login-page #OtpPanel .login-field,
+.login-page .login-field {
+    width: 100%;
+}
+
+
+
+
+
+
+
+/* Fix brand-mark for a wide logo lockup instead of a circle crop */
+
+
+/* Register card*/
+
+.login-card.register-card {
+    max-width: 860px;
+}
+
+
+/* ===== Policies page ===== */
+.policies-section {
+    padding: 4.5rem 6vw 5rem;
+    background: var(--mist);
+}
+
+.policies-header {
+    max-width: 640px;
+    margin: 0 auto 3rem;
+    text-align: center;
+}
+
+    .policies-header h2 {
+        font-size: clamp(2rem, 3.5vw, 2.6rem);
+        margin-top: 0.4rem;
+    }
+
+    .policies-header p {
+        color: #4A5568;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        margin-top: 0.75rem;
+    }
+
+.policies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.75rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.policy-card {
+    background: var(--white);
+    border-radius: 14px;
+    border-top: 3px solid var(--steel-blue);
+    padding: 2rem 1.75rem;
+    box-shadow: 0 10px 30px rgba(10,31,61,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+    .policy-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.6rem;
+    }
+
+.policy-desc {
+    color: #4A5568;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+}
+
+.policy-price {
+    margin-bottom: 1.5rem;
+}
+
+.policy-price-label {
+    display: block;
+    font-size: 0.78rem;
+    color: #4A5568;
+}
+
+.policy-price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ink-navy);
+    display: block;
+    line-height: 1.1;
+}
+
+.policy-price-period {
+    font-size: 0.8rem;
+    color: #4A5568;
+}
+
+.policy-meta {
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    font-size: 0.88rem;
+    color: var(--charcoal);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.policy-cta {
+    margin-top: auto;
+    text-align: center;
+}
+
+
+
+/* Adding background image*/
+
+
+
+/* ===== Split Hero — background image layer ===== */
+.split-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--mist); /* fallback if bg image fails to load */
+}
+
+.split-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+    .split-hero-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+.split-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( 90deg, rgba(244, 247, 250, 0.96) 0%, rgba(244, 247, 250, 0.85) 45%, rgba(244, 247, 250, 0.4) 100% );
+}
+
+/* Lift text and circular photo above the background layer */
+.split-hero-text,
+.split-hero-photo {
+    position: relative;
+    z-index: 1;
+}
+
+/* On mobile the hero stacks vertically (per your existing @media block),
+   so a left-to-right gradient no longer makes sense — switch to top-to-bottom
+   and strengthen it slightly since there's less room for text to breathe */
+@media (max-width: 860px) {
+    .split-hero-overlay {
+        background: linear-gradient( 180deg, rgba(244, 247, 250, 0.97) 0%, rgba(244, 247, 250, 0.9) 60%, rgba(244, 247, 250, 0.6) 100% );
+    }
+}
+
+
+
+.autocomplete-wrap {
+    position: relative;
+}
+
+.autocomplete-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    background: var(--white);
+    border: 1px solid #E4EAF1;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(10,31,61,0.12);
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+    .autocomplete-list li {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        color: var(--charcoal);
+        cursor: pointer;
+    }
+
+        .autocomplete-list li:hover {
+            background: var(--mist);
+        }
+/* ===== Branch search and table ===== */
+.branch-search {
+    max-width: 760px;
+    margin: 1.5rem 0 0.5rem;
+}
+
+.branch-search-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--steel-blue);
+    margin-bottom: 0.4rem;
+}
+
+.branch-search-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.branch-search-input {
+    flex: 1 1 280px;
+    padding: 0.7rem 1rem;
+    border: 1px solid #D5DEE8;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    background: var(--white);
+}
+
+    .branch-search-input:focus {
+        outline: 2px solid var(--steel-blue);
+        border-color: transparent;
+    }
+
+.branch-count {
+    margin: 0.75rem 0 1rem;
+    font-size: 0.9rem;
+    color: #4A5568;
+    min-height: 1.2rem;
+}
+
+.branch-error {
+    color: #B3261E;
+    font-weight: 600;
+}
+
+.branch-table-wrap {
+    background: var(--white);
+    border-radius: 14px;
+    border-top: 3px solid var(--steel-blue);
+    box-shadow: 0 10px 30px rgba(10,31,61,0.08);
+    overflow-x: auto;
+    padding: 0.5rem;
+}
+
+.branch-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    color: var(--charcoal);
+}
+
+.branch-header th {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    background: var(--steel-blue);
+    text-align: left;
+    padding: 0.85rem 1rem;
+}
+
+.branch-row td, .branch-row-alt td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #E4EAF1;
+    vertical-align: top;
+}
+
+.branch-row-alt {
+    background: var(--mist);
+}
+
+.branch-empty td {
+    text-align: center;
+    padding: 2rem;
+    color: #4A5568;
+    font-style: italic;
+}
+
+.branch-pager td {
+    padding: 0.9rem 1rem;
+    text-align: center;
+}
+
+.branch-pager a, .branch-pager span {
+    display: inline-block;
+    min-width: 2rem;
+    padding: 0.3rem 0.6rem;
+    margin: 0 0.15rem;
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+.branch-pager span {
+    background: var(--steel-blue);
+    color: var(--white);
+    font-weight: 700;
+}
+
+.branch-note {
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    color: #4A5568;
+}

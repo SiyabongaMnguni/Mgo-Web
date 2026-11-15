@@ -1,0 +1,163 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Mgobhozi_Web_System.SiteMaster" %>
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Mgobhozi Funeral Services</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <link href="~/Content/mgobhozi.css" rel="stylesheet" />
+    <link href="~/Content/MemberOperations.css" rel="stylesheet" />
+    <link href="~/Content/Hornsystem.css" rel="stylesheet" />
+    <link href="~/Content/theme.css" rel="stylesheet" />
+
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+     
+        <header class="topbar">
+            <a class="brand" runat="server" href="~/">
+                <img src="/images/logo.png" alt="Mgobhozi Funeral Services" class="brand-mark" />
+            </a>
+
+            <ul class="nav-links">
+                <li><a runat="server" href="~/">HOME</a></li>
+                <li><a runat="server" href="~/Policies">Policies</a></li>
+                <li><a runat="server" href="~/Contact">Branches</a></li>
+                <li><a runat="server" href="~/About">About</a></li>
+                <li><a runat="server" href="~/Contact">Contact</a></li>
+            </ul>
+
+            <asp:LoginView runat="server" ViewStateMode="Disabled">
+                <AnonymousTemplate>
+                    <div class="nav-actions">
+                        <a runat="server" href="~/Account/Register" class="btn-pill btn-pill-solid">Become a member</a>
+                        <a runat="server" href="~/Account/Login" class="nav-login">Login</a>
+                        
+                    </div>
+                </AnonymousTemplate>
+                <LoggedInTemplate>
+                    <div class="nav-actions">
+                        <a runat="server" href="~/Account/Manage" class="nav-login" title="Manage your account">
+                            Hello, <%: Context.User.Identity.GetUserName() %>
+                        </a>
+                        <asp:LoginStatus runat="server" CssClass="btn-pill btn-pill-outline" LogoutAction="Redirect" LogoutText="Log off" LogoutPageUrl="~/" OnLoggingOut="Unnamed_LoggingOut" />
+                    </div>
+                </LoggedInTemplate>
+            </asp:LoginView>
+        </header>
+
+        <div class="body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+
+            <footer>
+            <div class="footer-main">
+                <div class="footer-col footer-brand-col">
+                    <span class="brand-name">Mgobhozi Funeral Services</span>
+                    <p>For over a generation, families across our communities have trusted us to honour their loved ones with respect, care, and quiet strength.</p>
+                    <span class="footer-phone">+27 36 448 1130</span>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Policies</h4>
+                    <ul>
+                        <li><a runat="server" href="~/Policies">Funeral Plans</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a runat="server" href="~/About">Our Business</a></li>
+                        <li><a runat="server" href="~/Contact">Branches</a></li>
+                        <li><a runat="server" href="~/About">Our Story</a></li>
+                        <li><a runat="server" href="~/About" class="footer-more">More</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Members</h4>
+                    <ul>
+                        <li><a runat="server" href="~/Account/Login">Member login</a></li>
+                        <li><a runat="server" href="~/Account/Register">Become a member</a></li>
+                        <li><a runat="server" href="~/Contact">Contact us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <span>&copy; <%: DateTime.Now.Year %> Mgobhozi Funeral Services</span>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><img src="/images/Face.png" alt="Facebook" class="social-icon-img"/></a>
+                        <a href="#" aria-label="Instagram"><img src="/images/isntagram.jpg" alt="Instagram" class="social-icon-img"/></a>
+                        <a href="#" aria-label="WhatsApp"><img src="/images/WhatsApp.png" alt="WhatsApp" class="social-icon-img"/></a>
+                    </div>
+                </div>
+                <div class="footer-legal">
+                    Powered By Logic Legends
+                </div>
+            </div>
+        </footer>
+        </div>
+        <!-- HornSystem chat widget -->
+<button id="hornLauncher" class="horn-launcher" aria-label="Open HornSystem chat" type="button">🐚</button>
+
+<div id="hornPanel" class="horn-panel" role="dialog" aria-label="HornSystem chat">
+    <div class="horn-head">
+        <div>
+            <strong>HornSystem</strong>
+            <span>Mgobhozi's virtual assistant</span>
+        </div>
+        <button id="hornClose" class="horn-close" aria-label="Close chat" type="button">&times;</button>
+    </div>
+
+    <div id="hornMessages" class="horn-messages"></div>
+
+    <div id="hornChips" class="horn-chips">
+        <button class="horn-chip" type="button">View policies</button>
+        <button class="horn-chip" type="button">How do I submit a claim?</button>
+        <button class="horn-chip" type="button">Find a branch</button>
+        <button class="horn-chip" type="button">Talk to a person</button>
+    </div>
+
+    <div class="horn-form">
+        <input id="hornInput" class="horn-input" type="text" placeholder="Type a message…" autocomplete="off" />
+        <button id="hornSend" class="horn-send" type="button">Send</button>
+    </div>
+</div>
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+    <script>var HORN_CHAT_URL = '<%= ResolveUrl("~/HornChat.ashx") %>';</script>
+    <script src="<%= ResolveUrl("~/Scripts/hornsystem.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/theme.js") %>"></script>
+
+</body>
+</html>
